@@ -28,6 +28,7 @@ import { indirectTrainerContext, parseIndirectTrainerScripts, trainerMapEventCon
 import { inferTrainerBattleWeather } from "./trainerBattleWeatherModel";
 import { buildCalcBattleRules, calcTrainerOpening } from "./calcBattleRulesModel";
 import { getTrainerMemberSettings } from "./trainerCustomizationModel";
+import { getPlatIvOverride } from "./platTrainerOverrides";
 import { parseHeaders } from "./headerModel";
 import { getMartCount, getMartRecord } from "./martGrottoModel";
 import { getItemCount, getItemRecord, getMoveCount, getMoveRecord } from "./moveItemModel";
@@ -1561,6 +1562,7 @@ function buildFormattedTrainerSets(project: ProjectState, itemName: (value: unkn
       formatted[species] ??= {};
       const setName = trainerSetName(project, trainer, pok.level, nameCounts[baseName]);
       const iv = Math.floor((pok.ivs * 31) / 255);
+      const editedIvs = getPlatIvOverride(project, trainer.id, pok.slot);
       const member = getTrainerMemberSettings(project, trainer.id, pok.slot);
       const ability = trainerPokemonCalcAbility(project, pok);
       const status = ["", "par", "slp", "frz", "brn", "psn", "tox"][member.status];
@@ -1578,7 +1580,9 @@ function buildFormattedTrainerSets(project: ProjectState, itemName: (value: unkn
         ...(status ? { status } : {}),
         ...(member.hpMode === 1 ? { startingHpPercent: member.hp } : {}),
         ...(member.hpMode === 2 ? { startingHp: member.hp } : {}),
-        ivs: { hp: iv, at: iv, df: iv, sa: iv, sd: iv, sp: iv },
+        ivs: editedIvs
+          ? { hp: editedIvs[0], at: editedIvs[1], df: editedIvs[2], sa: editedIvs[3], sd: editedIvs[4], sp: editedIvs[5] }
+          : { hp: iv, at: iv, df: iv, sa: iv, sd: iv, sp: iv },
         battle_type: trainer.readable.battle_type_1,
         reward_item: itemName(trainer.readable.reward_item),
         item: itemName(pok.itemName ?? "None"),

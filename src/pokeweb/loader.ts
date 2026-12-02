@@ -7,6 +7,7 @@ import { prepareAbilityRuntimeTemplates } from "./abilityRuntimeTemplates";
 import { hydrateTrainerRosters } from "./trainerRosterModel";
 import { loadTrainerClassBattleMusic } from "./trainerClassBattleMusic";
 import { hydrateTrainerCustomizationSources } from "./trainerCustomizationModel";
+import { hydratePlatTrainerOverrides } from "./platTrainerOverrides";
 import { hydrateTrainerFieldConditionsSources } from "./trainerFieldConditionsModel";
 import { hydrateTrainerLevelCapsSources } from "./trainerLevelCapsModel";
 import { hydrateAddedTrainerSource } from "./trainerAppendMetadata";
@@ -162,6 +163,7 @@ export async function loadProjectFromRomBytes(bytes: Uint8Array, fileName = "cac
     hydrateTrainerLocationTables(project, rom);
     hydrateTrainerFieldConditionsSources(project, rom);
     hydrateTrainerCustomizationSources(project, rom);
+    hydratePlatTrainerOverrides(project, rom);
     hydrateTrainerRosters(project, rom);
     hydrateTrainerLevelCapsSources(project, rom);
     hydrateNaturePalettes(project, rom);

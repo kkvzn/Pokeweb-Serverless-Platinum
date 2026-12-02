@@ -4,6 +4,7 @@ import { hasInstalledAbilityRuntime, hydrateAbilityEffectsSource } from "./abili
 import { prepareAbilityRuntimeTemplates } from "./abilityRuntimeTemplates";
 import { hydrateTrainerRosters } from "./trainerRosterModel";
 import { hydrateTrainerCustomizationSources } from "./trainerCustomizationModel";
+import { hydratePlatTrainerOverrides } from "./platTrainerOverrides";
 import { hydrateTrainerFieldConditionsSources } from "./trainerFieldConditionsModel";
 import { hydrateTrainerLevelCapsSources } from "./trainerLevelCapsModel";
 import { hydrateAddedTrainerSource } from "./trainerAppendMetadata";
@@ -294,6 +295,7 @@ async function hydratePersistedProject(project: ProjectState, availableSource?: 
   hydrateTrainerLocationTables(project, rom);
   hydrateTrainerFieldConditionsSources(project, rom);
   hydrateTrainerCustomizationSources(project, rom);
+  hydratePlatTrainerOverrides(project, rom);
   hydrateTrainerRosters(project, rom);
   hydrateTrainerLevelCapsSources(project, rom);
   hydrateItemEffectsSource(project, rom);

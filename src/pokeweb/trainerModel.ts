@@ -5,6 +5,7 @@ import { clearTrainerFieldConditions, cloneTrainerFieldConditions, getTrainerFie
 import { clearTrainerLevelCap, cloneTrainerLevelCap, getTrainerLevelCap } from "./trainerLevelCapsModel";
 import { recordFieldChange, recordGenericChange } from "./actionChangelog";
 import { cascadeWhitePersonalName, cascadeWhiteTrainerAbilityName, trainerAbilitySlotMax } from "./cascadeWhiteModel";
+import { getPlatNatureOverride } from "./platTrainerOverrides";
 import { BATTLE_TYPES, BW2_MESSAGE_BANKS, BW_MESSAGE_BANKS, GEN4_MESSAGE_BANKS, NATURES, TRAINER_AIS, TRAINER_GENDERS, isGen4Project, isGen5Project, type Gen4BaseRom, type Gen4Version, type NarcName } from "./constants";
 import { decodeRecord, markDirty, type ProjectState, type RawRecord, type ReadableRecord } from "./projectStore";
 import { pokemonSpriteSlug } from "./spriteSlug";
@@ -877,6 +878,8 @@ const GEN4_TRAINER_CLASS_GENDER_TABLES: Record<Gen4BaseRom, { length: number; of
 };
 
 function calculateGen4TrainerPokemonNature(project: ProjectState, trainerId: number, slot: number): string {
+  const edited = getPlatNatureOverride(project, trainerId, slot);
+  if (edited !== undefined) return NATURES[edited] ?? "Unknown";
   const pid = gen4TrainerPokemonPid(project, trainerId, slot);
   if (pid === undefined) return "Unknown";
   return NATURES[(pid % 100) % 25] ?? "Unknown";
