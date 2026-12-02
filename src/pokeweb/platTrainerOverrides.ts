@@ -98,11 +98,22 @@ export function readPlatTrainerOverrides(arm9: Uint8Array, overlay: Uint8Array):
   return { natures, ivs };
 }
 
-const sources = new WeakMap<ProjectState, PlatTrainerOverrides | undefined>();
+/** Forma salvabile nel progetto (JSON): sopravvive a copie del progetto e a salvataggi/ricaricamenti. */
+export type SerializedPlatTrainerOverrides = { natures: Array<[number, number]>; ivs: Array<[number, number[]]> };
+
+const toMaps = (data: SerializedPlatTrainerOverrides | undefined): PlatTrainerOverrides | undefined =>
+  data && { natures: new Map(data.natures), ivs: new Map(data.ivs) };
+const cache = new WeakMap<object, PlatTrainerOverrides | undefined>();
+const sourceOf = (project: ProjectState): PlatTrainerOverrides | undefined => {
+  const data = project.platTrainerOverrides;
+  if (!data) return undefined;
+  if (!cache.has(data)) cache.set(data, toMaps(data));
+  return cache.get(data);
+};
 
 /** Da chiamare quando si carica la ROM (come gli altri hydrate*): estrae le tabelle e le tiene in memoria. */
 export function hydratePlatTrainerOverrides(project: ProjectState, rom: NintendoDSRom): void {
-  sources.delete(project);
+  delete project.platTrainerOverrides;
   if (project.session.baseRom !== "Pt") return;
   try {
     const id = rom.filenames.idOf("data/weather_sys.narc") ?? rom.filenames.idOf("weather_sys.narc");
@@ -110,7 +121,8 @@ export function hydratePlatTrainerOverrides(project: ProjectState, rom: Nintendo
     const narc = new NARC(rom.files[id]);
     const overlay = narc.files[SYN_MEMBER];
     if (!overlay) return;
-    sources.set(project, readPlatTrainerOverrides(project.arm9, overlay));
+    const found = readPlatTrainerOverrides(project.arm9, overlay);
+    if (found) project.platTrainerOverrides = { natures: [...found.natures], ivs: [...found.ivs] };
   } catch {
     /* ROM senza overlay sintetico o con un NARC diverso: nessun valore dell'editor. */
   }
@@ -121,13 +133,13 @@ function normalizedTrainerId(trainerId: number): number {
 }
 
 export function getPlatNatureOverride(project: ProjectState, trainerId: number, slot: number): number | undefined {
-  const o = sources.get(project);
+  const o = sourceOf(project);
   if (!o) return undefined;
   return o.natures.get(trainerId * 8 + slot) ?? o.natures.get(normalizedTrainerId(trainerId) * 8 + slot);
 }
 
 export function getPlatIvOverride(project: ProjectState, trainerId: number, slot: number): number[] | undefined {
-  const o = sources.get(project);
+  const o = sourceOf(project);
   if (!o) return undefined;
   return o.ivs.get(trainerId * 8 + slot) ?? o.ivs.get(normalizedTrainerId(trainerId) * 8 + slot);
 }

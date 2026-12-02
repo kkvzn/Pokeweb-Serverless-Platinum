@@ -32,3 +32,16 @@ describe("Natura e IV di Plat Trainer Editor", () => {
     expect(readPlatTrainerOverrides(arm9, new Uint8Array(fixture.overlayLength))).toBeUndefined();
   });
 });
+
+import { getPlatIvOverride, getPlatNatureOverride } from "../pokeweb/platTrainerOverrides";
+
+describe("copie del progetto", () => {
+  it("i valori restano disponibili su una copia {...project} (come con «US ROM for calc names»)", () => {
+    const { arm9, overlay } = build();
+    const o = readPlatTrainerOverrides(arm9, overlay)!;
+    const project = { platTrainerOverrides: { natures: [...o.natures], ivs: [...o.ivs] } } as never;
+    const copy = JSON.parse(JSON.stringify({ ...(project as object) })) as never; // copia e salvataggio JSON
+    expect(getPlatNatureOverride(copy, 267, 3)).toBe(3);
+    expect(getPlatIvOverride(copy, 267 + 928, 3)).toEqual([25, 30, 27, 27, 31, 20]);
+  });
+});

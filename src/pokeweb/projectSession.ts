@@ -75,6 +75,7 @@ export type ProjectSession = {
   w2animAnimations?: W2AnimAnimationState;
   trainerPwanAnimations?: TrainerPwanAnimationState;
   starters?: StarterState;
+  platTrainerOverrides?: import("./platTrainerOverrides").SerializedPlatTrainerOverrides;
   patches?: PatchState;
   flyDestinations?: import("./flyDestinationModel").FlyDestinationState;
   actionChangelog?: ActionChangelogState;
@@ -112,7 +113,7 @@ export function openProjectSession(document: ProjectDocument): ProjectSession {
     map3dAreaEdits: document.map3dAreaEdits, mapGrassOriginalPermissions: document.mapGrassOriginalPermissions, mapTreeOriginalPermissions: document.mapTreeOriginalPermissions, mapLedgeOriginalPermissions: document.mapLedgeOriginalPermissions, mapStampOriginalPermissions: document.mapStampOriginalPermissions, mapThickGrassOriginalPermissions: document.mapThickGrassOriginalPermissions, mapFenceOriginalPermissions: document.mapFenceOriginalPermissions, mapFenceTileOriginals: document.mapFenceTileOriginals, mapPropOriginals: document.mapPropOriginals, fileSystem: document.fileSystem,
     codeInjection: document.codeInjection, overworldWeather: document.overworldWeather,
     pwanAnimations: document.pwanAnimations, w2animAnimations,
-    trainerPwanAnimations: document.trainerPwanAnimations, starters: document.starters,
+    trainerPwanAnimations: document.trainerPwanAnimations, starters: document.starters, platTrainerOverrides: document.platTrainerOverrides,
     patches: document.patches, flyDestinations: document.flyDestinations, actionChangelog: document.actionChangelog,
     // Recovery sources are the only runtime data allowed at the storage boundary.
     bw2ScriptRuntimeContext: document.recovery?.bw2ScriptRuntimeContext,

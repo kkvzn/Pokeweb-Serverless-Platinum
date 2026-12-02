@@ -74,6 +74,7 @@ export type ProjectDocument = {
   w2animAnimations?: W2AnimAnimationState;
   trainerPwanAnimations?: TrainerPwanAnimationState;
   starters?: StarterState;
+  platTrainerOverrides?: import("./platTrainerOverrides").SerializedPlatTrainerOverrides;
   patches?: PatchState;
   flyDestinations?: import("./flyDestinationModel").FlyDestinationState;
   actionChangelog?: ActionChangelogState;
@@ -147,7 +148,7 @@ export function createProjectDocument(project: ProjectSession, hasMatchingSource
       editorOriginals: project.w2animAnimations.editorOriginals,
       editorTargets: project.w2animAnimations.editorTargets,
     } : undefined,
-    trainerPwanAnimations: project.trainerPwanAnimations, starters: project.starters,
+    trainerPwanAnimations: project.trainerPwanAnimations, starters: project.starters, platTrainerOverrides: project.platTrainerOverrides,
     patches: project.patches, flyDestinations: project.flyDestinations, actionChangelog: project.actionChangelog,
     recovery: hasMatchingSource ? undefined : {
       bw2ScriptRuntimeContext: project.bw2ScriptRuntimeContext,
