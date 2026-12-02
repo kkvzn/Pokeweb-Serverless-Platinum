@@ -163,7 +163,6 @@ export async function loadProjectFromRomBytes(bytes: Uint8Array, fileName = "cac
     hydrateTrainerLocationTables(project, rom);
     hydrateTrainerFieldConditionsSources(project, rom);
     hydrateTrainerCustomizationSources(project, rom);
-    hydratePlatTrainerOverrides(project, rom);
     hydrateTrainerRosters(project, rom);
     hydrateTrainerLevelCapsSources(project, rom);
     hydrateNaturePalettes(project, rom);
@@ -190,6 +189,7 @@ export async function loadProjectFromRomBytes(bytes: Uint8Array, fileName = "cac
     await reportLoadProgress(onProgress, "Indexing trainer metadata");
     indexTrpokInfo(project);
     hydrateAddedTrainerSource(project, rom);
+    hydratePlatTrainerOverrides(project, rom);
 
     await reportLoadProgress(onProgress, "Parsing Gen 4 headers");
     project.headers = parseHeaders(project);

@@ -295,7 +295,6 @@ async function hydratePersistedProject(project: ProjectState, availableSource?: 
   hydrateTrainerLocationTables(project, rom);
   hydrateTrainerFieldConditionsSources(project, rom);
   hydrateTrainerCustomizationSources(project, rom);
-  hydratePlatTrainerOverrides(project, rom);
   hydrateTrainerRosters(project, rom);
   hydrateTrainerLevelCapsSources(project, rom);
   hydrateItemEffectsSource(project, rom);
@@ -310,6 +309,7 @@ async function hydratePersistedProject(project: ProjectState, availableSource?: 
     if (project.arm9.length === 0) project.arm9 = arm9;
     if (!project.narcs.type_chart?.rawFiles[0]?.length) project.narcs.type_chart = boundlessBlackTypeChart(arm9);
   } else if (project.arm9.length === 0) project.arm9 = decompressCode(rom.arm9);
+  hydratePlatTrainerOverrides(project, rom);
   hydrateNaturePalettes(project, rom);
   hydrateNaturePaletteRuntime(project, rom);
   hydrateBattleLogInstallMetadata(project, rom);
